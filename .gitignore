@@ -1,0 +1,10 @@
+# build outputs: published as GitHub Release assets, never committed
+dist/
+work/
+*.sqlite
+*.sqlite.gz
+*.part
+__pycache__/
+
+# local clone of scriptin/jmdict-simplified (reference only, not part of this repo)
+jmdict-simplified/

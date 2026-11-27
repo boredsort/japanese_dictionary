@@ -1,0 +1,72 @@
+name: Build and release dictionary
+
+on:
+  schedule:
+    - cron: "17 3 1 * *" # 03:17 UTC on the 1st of every month
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write # create releases and commit manifest.json
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Parser tests (no download)
+        run: python -m unittest -v build/test_convert.py
+
+      - name: Download JMdict and convert
+        run: python build/convert.py --out dist --repo "${{ github.repository }}"
+
+      - name: Check the built files
+        run: |
+          JMDICT_DB=dist/jmdict-eng.sqlite        python -m unittest -v build.test_convert.RealData
+          JMDICT_DB=dist/jmdict-eng-common.sqlite python -m unittest -v build.test_convert.RealData
+          (cd dist && sha256sum -c SHA256SUMS)
+
+      - name: Decide whether this is a new release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(python -c "import json;print(json.load(open('dist/manifest.json'))['latest'])")
+          DATE=$(python -c "import json;print(json.load(open('dist/manifest.json'))['dict_date'])")
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists - nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish GitHub Release
+        if: steps.plan.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.plan.outputs.tag }}" \
+            dist/jmdict-eng.sqlite.gz dist/jmdict-eng-common.sqlite.gz dist/SHA256SUMS dist/manifest.json \
+            --title "JMdict ${{ steps.plan.outputs.date }}" \
+            --notes-file dist/RELEASE_NOTES.md \
+            --latest
+
+      - name: Point manifest.json at the new release
+        if: steps.plan.outputs.new == 'true'
+        run: |
+          cp dist/manifest.json manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Dictionary ${{ steps.plan.outputs.tag }}"
+          git push
