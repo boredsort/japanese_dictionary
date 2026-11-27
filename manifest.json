@@ -1,5 +1,28 @@
 {
   "schema_version": 1,
-  "latest": null,
-  "note": "No release yet. The 'Build and release dictionary' workflow fills this in on its first run."
+  "latest": "jmdict-2026-11-27",
+  "dict_date": "2026-11-27",
+  "built_at": "2026-11-27T14:18:08Z",
+  "source": "JMdict (EDRDG), English",
+  "source_url": "http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz",
+  "license": "CC BY-SA 4.0 — see DATA_LICENSE.md",
+  "attribution": "This product uses the JMdict dictionary file. This file is the property of the Electronic Dictionary Research and Development Group, and is used in conformance with the Group's licence. https://www.edrdg.org/jmdict/j_jmdict.html https://www.edrdg.org/edrdg/licence.html",
+  "assets": {
+    "full": {
+      "file": "jmdict-eng.sqlite.gz",
+      "url": "https://github.com/boredsort/japanese_dictionary/releases/download/jmdict-2026-11-27/jmdict-eng.sqlite.gz",
+      "sha256": "944eb099fdd41b0625e4abc113056a0f3f7f2e891a03234ddccc416a376ce462",
+      "size": 23034277,
+      "unpacked_size": 64155648,
+      "entries": 219275
+    },
+    "common": {
+      "file": "jmdict-eng-common.sqlite.gz",
+      "url": "https://github.com/boredsort/japanese_dictionary/releases/download/jmdict-2026-11-27/jmdict-eng-common.sqlite.gz",
+      "sha256": "2354a88fceda6c5b526d099b56e4104df7dfe1fa9143428d4654ffe942ede9a2",
+      "size": 2463003,
+      "unpacked_size": 7233536,
+      "entries": 22668
+    }
+  }
 }
