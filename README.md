@@ -14,7 +14,7 @@ published as GitHub Releases. [Kotoba Cinema](#used-by) downloads them for click
 | `jmdict-eng.sqlite.gz` | all entries (~219,000) | ~23 MB | ~64 MB |
 | `jmdict-eng-common.sqlite.gz` | common words only (~22,700) | ~2.5 MB | ~7 MB |
 | `SHA256SUMS` | checksums of the two files | | |
-| `manifest.json` | the release description (also on `main`) | | |
+| `manifest.json` | the release description (also on the default branch) | | |
 
 Sizes are from the 2026-11-27 build.
 
@@ -33,7 +33,8 @@ distributed under the same licence, **CC BY-SA 4.0**. See [DATA_LICENSE.md](DATA
 ## For apps: how to get and use the dictionary
 
 1. Fetch the manifest:
-   `https://raw.githubusercontent.com/<owner>/<repo>/main/manifest.json`
+   `https://raw.githubusercontent.com/boredsort/japanese_dictionary/HEAD/manifest.json`
+   (`HEAD` = the default branch, currently `master`)
 2. Pick `assets.full` or `assets.common`, download its `url`, and check the file's SHA-256
    against `sha256`.
 3. Gunzip it and open it with SQLite. Refuse it unless `meta.schema_version` is a version
@@ -107,9 +108,9 @@ and release dictionary → Run workflow**:
 3. checks the built files (known words, entry counts, checksums)
 4. stops if a release for that JMdict date already exists
 5. otherwise publishes release `jmdict-YYYY-MM-DD` with the assets above
-6. commits the new `manifest.json` to `main`
+6. commits the new `manifest.json` to the default branch
 
-It needs no secrets: it uses the built-in `GITHUB_TOKEN`. If `main` is branch-protected,
+It needs no secrets: it uses the built-in `GITHUB_TOKEN`. If the default branch is protected,
 allow GitHub Actions to push, or the last step fails (the release itself is still
 published).
 
