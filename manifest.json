@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "latest": "jmdict-2026-11-27",
-  "dict_date": "2026-11-27",
-  "built_at": "2026-11-27T14:18:08Z",
+  "latest": "jmdict-2026-12-01",
+  "dict_date": "2026-12-01",
+  "built_at": "2026-12-01T21:15:26Z",
   "source": "JMdict (EDRDG), English",
   "source_url": "http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz",
   "license": "CC BY-SA 4.0 — see DATA_LICENSE.md",
@@ -10,19 +10,19 @@
   "assets": {
     "full": {
       "file": "jmdict-eng.sqlite.gz",
-      "url": "https://github.com/boredsort/japanese_dictionary/releases/download/jmdict-2026-11-27/jmdict-eng.sqlite.gz",
-      "sha256": "944eb099fdd41b0625e4abc113056a0f3f7f2e891a03234ddccc416a376ce462",
-      "size": 23034277,
-      "unpacked_size": 64155648,
-      "entries": 219275
+      "url": "https://github.com/boredsort/japanese_dictionary/releases/download/jmdict-2026-12-01/jmdict-eng.sqlite.gz",
+      "sha256": "e4c68e33c5d4e95bbc4885e85f580b1d11e74db4cdb3d34dd676da68f7b4ff28",
+      "size": 23048361,
+      "unpacked_size": 64208896,
+      "entries": 219335
     },
     "common": {
       "file": "jmdict-eng-common.sqlite.gz",
-      "url": "https://github.com/boredsort/japanese_dictionary/releases/download/jmdict-2026-11-27/jmdict-eng-common.sqlite.gz",
-      "sha256": "2354a88fceda6c5b526d099b56e4104df7dfe1fa9143428d4654ffe942ede9a2",
-      "size": 2463003,
-      "unpacked_size": 7233536,
-      "entries": 22668
+      "url": "https://github.com/boredsort/japanese_dictionary/releases/download/jmdict-2026-12-01/jmdict-eng-common.sqlite.gz",
+      "sha256": "07b67ec5c924b9f92341a3661d49ba6a187566ceb80da374405885824651e4e9",
+      "size": 2466948,
+      "unpacked_size": 7254016,
+      "entries": 22671
     }
   }
 }
